@@ -1,0 +1,13 @@
+/runs/*
+!/runs/.gitkeep
+/_smoke/
+*.mitm
+.godot/
+.venv/
+node_modules/
+__pycache__/
+.env
+.env.*
+/workflow/config.local.json
+models.local.json
+trace/claude-tap.sqlite3*

@@ -1,0 +1,20 @@
+{
+  "source": "research_fixture",
+  "cases": [
+    {
+      "id": "load",
+      "expected": "WEB OK",
+      "steps": []
+    },
+    {
+      "id": "input",
+      "expected": "SPACE OK",
+      "steps": [
+        {
+          "action": "press",
+          "key": "Space"
+        }
+      ]
+    }
+  ]
+}

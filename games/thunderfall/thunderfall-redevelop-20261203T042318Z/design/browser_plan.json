@@ -1,0 +1,89 @@
+{
+  "surface": "canvas",
+  "state_attribute": "document.documentElement.dataset.gameState",
+  "state_precedence": ["hangar", "upgrade", "gameover", "victory", "paused", "bomb-used", "boss", "moved", "playing"],
+  "notes": [
+    "所有用例在同一页面顺序执行，状态由游戏经 JavaScriptBridge 写入 data-game-state，只比对这一个字符串。",
+    "每个用例的 expected 必须互不相同，因此“重开”不单列用例，而是并入 paused 用例的步骤：victory 按 R 回 hangar、按 T 再出击、按 P 暂停。",
+    "验收模式时间预算（见 gdd.md 验收模式）：按 T 出击后 4.0 秒出首领，12 秒结关，结关后拾取窗口 3 秒进入 victory。",
+    "首领血量 ×0.05 即 300 点，一级武器约 200 点/秒，首领存活到约 5.5 秒；凡 expected 为 boss 的用例须在出击后 4.0–4.9 秒内完成判断。",
+    "按键间隔用短 hold 当帧间隔，避免同一帧内的多次 press 被合并。"
+  ],
+  "cases": [
+    {
+      "id": "load",
+      "expected": "hangar",
+      "steps": []
+    },
+    {
+      "id": "input",
+      "expected": "moved",
+      "steps": [
+        { "action": "press", "key": "t" },
+        { "action": "hold", "key": "ArrowLeft", "ms": 600 }
+      ]
+    },
+    {
+      "id": "bomb",
+      "expected": "bomb-used",
+      "steps": [
+        { "action": "press", "key": "Space" }
+      ]
+    },
+    {
+      "id": "win",
+      "expected": "victory",
+      "steps": [
+        { "action": "hold", "key": "ArrowRight", "ms": 5000 },
+        { "action": "press", "key": "Space" },
+        { "action": "hold", "key": "ArrowLeft", "ms": 4000 },
+        { "action": "press", "key": "Space" },
+        { "action": "hold", "key": "ArrowRight", "ms": 3000 }
+      ]
+    },
+    {
+      "id": "paused",
+      "expected": "paused",
+      "steps": [
+        { "action": "press", "key": "r" },
+        { "action": "hold", "key": "ArrowUp", "ms": 400 },
+        { "action": "press", "key": "t" },
+        { "action": "hold", "key": "ArrowUp", "ms": 400 },
+        { "action": "press", "key": "p" }
+      ]
+    },
+    {
+      "id": "lose",
+      "expected": "gameover",
+      "steps": [
+        { "action": "press", "key": "p" },
+        { "action": "hold", "key": "ArrowUp", "ms": 400 },
+        { "action": "press", "key": "k" }
+      ]
+    }
+  ],
+  "comparison": {
+    "scenario": "首领出现后，玩家在「立刻丢炸弹清屏」与「不耗炸弹、只侧移躲弹」之间取舍：前者立刻清掉弹幕并安全，但炸弹库存减一，后者保住炸弹，却要在首领弹幕里硬吃风险。",
+    "setup": {
+      "expected": "moved",
+      "steps": [
+        { "action": "press", "key": "t" },
+        { "action": "hold", "key": "ArrowRight", "ms": 600 }
+      ]
+    },
+    "choice_a": {
+      "expected": "bomb-used",
+      "steps": [
+        { "action": "hold", "key": "ArrowUp", "ms": 4000 },
+        { "action": "press", "key": "Space" }
+      ]
+    },
+    "choice_b": {
+      "expected": "boss",
+      "steps": [
+        { "action": "hold", "key": "ArrowUp", "ms": 4000 },
+        { "action": "hold", "key": "ArrowLeft", "ms": 300 }
+      ]
+    }
+  }
+}

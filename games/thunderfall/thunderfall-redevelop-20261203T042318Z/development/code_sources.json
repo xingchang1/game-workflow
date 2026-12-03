@@ -1,0 +1,4 @@
+{
+  "sources": [],
+  "reason": "本轮按 design/source_spec.md、design/gdd.md 与 design/browser_plan.json 独立实现 Godot 4 + GDScript 工程，未复制原项目或任何外部代码。原项目源码、历史产物和外部仓库均在输入范围之外；全部绘制、音频合成、状态机与素材加载代码为本轮原创。"
+}

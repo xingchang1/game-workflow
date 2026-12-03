@@ -1,0 +1,58 @@
+{
+  "source": "simulated_browser_plan_fixture",
+  "cases": [
+    {
+      "id": "load",
+      "expected": "ready",
+      "steps": []
+    },
+    {
+      "id": "input",
+      "expected": "input",
+      "steps": [
+        {
+          "action": "press",
+          "key": "Space"
+        }
+      ]
+    },
+    {
+      "id": "win",
+      "expected": "win",
+      "steps": [
+        {
+          "action": "press",
+          "key": "Space"
+        }
+      ]
+    },
+    {
+      "id": "lose",
+      "expected": "lose",
+      "steps": [
+        {
+          "action": "press",
+          "key": "Space"
+        }
+      ]
+    },
+    {
+      "id": "restart",
+      "expected": "restart",
+      "steps": [
+        {
+          "action": "press",
+          "key": "Space"
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "scenario": "同一局面下的两个选择",
+    "setup": {"expected": "input", "steps": [{"action": "press", "key": "Space"}]},
+    "choices": [
+      {"id": "choice_a", "expected": "outcome-a", "steps": [{"action": "press", "key": "ArrowLeft"}]},
+      {"id": "choice_b", "expected": "outcome-b", "steps": [{"action": "press", "key": "ArrowRight"}]}
+    ]
+  }
+}

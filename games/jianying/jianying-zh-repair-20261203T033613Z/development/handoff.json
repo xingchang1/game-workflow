@@ -1,0 +1,220 @@
+{
+  "status": "ready",
+  "stage": "repair-02-resume-01",
+  "stack": "Godot 4 + GDScript",
+  "build": {
+    "mode": "godot"
+  },
+  "entry": "game/project.godot",
+  "main_scene": "res://scenes/Main.tscn",
+  "export_preset": {
+    "name": "Web",
+    "platform": "Web",
+    "variant/thread_support": false,
+    "variant/extensions_support": false,
+    "renderer": "gl_compatibility"
+  },
+  "project_root": "game/",
+  "web_output": "scheduler-managed",
+  "font": {
+    "required": true,
+    "path": "res://assets/fonts/SourceHanSansCN-Regular.otf",
+    "disk_path": "game/assets/fonts/SourceHanSansCN-Regular.otf",
+    "name": "Source Han Sans CN",
+    "license": "SIL Open Font License 1.1",
+    "license_file": "game/assets/fonts/OFL.txt（由调度随字体放入；文件名以实际许可证为准）",
+    "loading": "runtime",
+    "project_setting": "none — gui/theme/custom_font 已移除，避免 ThemeDB 在首次导入前加载字体导致 --import 失败",
+    "wiring": [
+      "game/scripts/UiFont.gd: get_font / make_theme / install / status_json；ResourceLoader 失败时用 FileAccess 读 otf 字节构造 FontFile",
+      "game/scripts/Game.gd: _ready() 最先 UiFont.install()；_publish_now() 写 dataset.gameFont",
+      "game/scripts/Hud.gd: 全部 draw_string / draw_multiline_string 使用 UiFont.get_font()",
+      "game/scripts/StageView.gd: 全部 draw_string 使用 UiFont.get_font()",
+      "game/export_presets.cfg: include_filter 保留 assets/**/*.otf 与许可证 txt，作为原始字节兜底"
+    ],
+    "diagnostics": "document.documentElement.dataset.gameFont = {\"path\",\"loaded\",\"source\",\"family\"}",
+    "note": "调度须在导出导入前放入字体与许可证；字体缺失时游戏仍可运行但会重现缺字框，不视为验收通过。"
+  },
+  "controls": {
+    "move": "ArrowLeft/ArrowRight or A/D",
+    "attack": "J press/release (tap=thrust; hold >=0.30s then release=upthrust)",
+    "guard": "hold K",
+    "lamp": "L toggles small/big shadow",
+    "dodge": "Space + direction",
+    "stance": "Q",
+    "supply": "E",
+    "advance_dialogue": "Space / Enter",
+    "pause": "Escape",
+    "default_confirm": "Space"
+  },
+  "flow": "title -> prologue(4 lines) -> fight act0 -> act0-end(4) -> fight act1 -> act1-end(4) -> fight act2 -> act2-end(4) -> epilogue choice (act3) -> ending; failure state=dead restarts current act",
+  "state_contract": {
+    "attribute": "document.documentElement.dataset.gameState",
+    "field_order": ["scene", "act", "state", "paused", "hp", "max_hp", "oil", "wick", "shadow", "charging", "enemy", "enemy_hp", "thread", "hero_x", "parries", "hits", "retries", "scene_id", "ending"],
+    "values": "integers only for numbers; oil rounded, wick rounded seconds; act0 wick stays 235 and oil 100",
+    "extra": {
+      "gameBounds": "document.documentElement.dataset.gameBounds = {\"hero\":[x,y,w,h]} (screen coords; Sprite2D global transform * get_rect())",
+      "gameSprites": "document.documentElement.dataset.gameSprites = {hero:{texture,loaded,visible,crop,bounds}, foe:{texture,loaded,visible,crop,part}}",
+      "gameFont": "document.documentElement.dataset.gameFont = {path,loaded,source,family}，诊断用，不参与冻结比对"
+    }
+  },
+  "ui_text": {
+    "locale": "zh-CN",
+    "checks": {
+      "load": ["借影"],
+      "input": ["心火"]
+    },
+    "render_path": "Godot CanvasItem.draw_string / draw_multiline_string（非 HTML 叠加），统一使用 res://assets/fonts/SourceHanSansCN-Regular.otf",
+    "sizes": "标题 借影 94px；HUD 心火/灯气 22px（状态条半透明底带）；台词 26px；按钮 20px；底部操作提示 16px"
+  },
+  "repair": {
+    "stage": "repair-02",
+    "issue": "qa/attempt-01/failure.json + build/attempt-01/report.json",
+    "symptom": "godot --import 在 initialize_theme 阶段报 No loader found for resource: res://assets/fonts/SourceHanSansCN-Regular.otf，构建 failed，Web 导出与浏览器验收未发生。",
+    "root_cause": "repair-01 的 gui/theme/custom_font 在 ThemeDB 启动时、资源系统完成首次导入之前加载字体；干净构建目录里该 otf 尚无 loader 与导入缓存，导致 --import 失败。字体导入本身成功（日志有 reimport，.godot/imported 有 fontdata）。",
+    "blockers_fixed": [
+      "移除 game/project.godot 的 [gui] theme/custom_font，消除启动期字体加载",
+      "UiFont.gd 改为运行时加载：ResourceLoader → FontFile，失败时 FileAccess 读原始 otf 字节构造 FontFile，并安装 ThemeDB.fallback_font",
+      "UiFont 失败时每秒重试，避免注入/导入时序造成整局缺字",
+      "Game 发布 dataset.gameFont 诊断，实机可直接判断字体是否加载",
+      "StageView 主角贴图去底延迟到上台，标题首帧不再被图像处理阻塞",
+      "HUD 心火/灯气 22px + 状态条底带，底部操作提示 16px，提高 OCR 可读性",
+      "export_presets.include_filter 保留原始 otf 与许可证 txt 作为字节兜底"
+    ],
+    "changed_files": [
+      "game/project.godot",
+      "game/scripts/UiFont.gd",
+      "game/scripts/Game.gd",
+      "game/scripts/StageView.gd",
+      "game/scripts/Hud.gd",
+      "game/export_presets.cfg",
+      "README.md",
+      "STRUCTURE.md",
+      "development/repair.md",
+      "development/handoff.json"
+    ],
+    "report": "development/repair.md"
+  },
+  "acceptance": [
+    {
+      "id": "load",
+      "expect": "title scene, act0, hero_x=205, oil=100, wick=235, shadow=small, thread=intact, enemy=none；截图 OCR 识别到 借影；dataset.gameFont.loaded=true",
+      "source": "design/browser_plan.json#load"
+    },
+    {
+      "id": "input",
+      "expect": "click (640,498) then Space x4 => scene=fight act0 state=play hero_x=205；截图 OCR 识别到 心火；hero bounds within [0,95,1280,541] and <= [360,320]",
+      "source": "design/browser_plan.json#input"
+    },
+    {
+      "id": "paused",
+      "expect": "Escape => paused=true, all other fields unchanged",
+      "source": "design/browser_plan.json#paused"
+    },
+    {
+      "id": "resume",
+      "expect": "Escape => paused=false",
+      "source": "design/browser_plan.json#resume"
+    },
+    {
+      "id": "cut-thread",
+      "expect": "hold ArrowRight 1600ms => hero_x=563 (seal magnet); L => big shadow; hold J 900ms release => cut state 0.85s => scene=story, state=play, scene_id=act0-end, thread=cut, shadow=big, oil=100, wick=235, hero_x=563",
+      "source": "design/browser_plan.json#cut-thread"
+    },
+    {
+      "id": "act1-armor",
+      "expect": "act1 刀手 armor 2: only attacks during recover/stun reduce enemy_hp; at 0 gold seal lights and upthrust at seal 713 cuts thread 900",
+      "source": "design/gdd.md 4-6"
+    },
+    {
+      "id": "act2-learn",
+      "expect": "act2 黑将军 armor 3 and repeats of the same move trigger 学招 counter and lose 1 hp unless dodge i-frames",
+      "source": "design/gdd.md 8 / source_spec.md 6"
+    },
+    {
+      "id": "death-retry",
+      "expect": "hp 0 or wick 0 => state=dead; Space or 重新登台 restores hp/oil/wick, retries+1, keeps enemy_hp",
+      "source": "design/gdd.md 9"
+    },
+    {
+      "id": "endings",
+      "expect": "epilogue act3: hero_x<300 + J => ending=lamp; hero_x>900 + J => ending=open; scene=ending, score=max(1,600+20*parries+10*dodges-35*hits-30*supplies)",
+      "source": "design/gdd.md 9-10"
+    }
+  ],
+  "files": {
+    "project": "game/project.godot",
+    "scene": "game/scenes/Main.tscn",
+    "scripts": [
+      "game/scripts/Game.gd",
+      "game/scripts/StageView.gd",
+      "game/scripts/Hud.gd",
+      "game/scripts/UiFont.gd",
+      "game/scripts/AudioSynth.gd"
+    ],
+    "export_presets": "game/export_presets.cfg",
+    "readme": "README.md",
+    "structure": "STRUCTURE.md",
+    "repair": "development/repair.md",
+    "code_sources": "development/code_sources.json"
+  },
+  "assets_used": [
+    {
+      "path": "game/assets/fonts/SourceHanSansCN-Regular.otf",
+      "manifest_id": "font-source-han-sans-cn",
+      "usage": "标题、按钮、HUD、台词、提示与全部 CanvasItem 自绘中文；运行时加载并安装为 ThemeDB.fallback_font；由调度在导出前随字体与 OFL 许可证放入",
+      "supplied_by": "scheduler"
+    },
+    {
+      "path": "game/assets/seedream/bg-stage.png",
+      "manifest_id": "bg-stage",
+      "usage": "标题/序幕/三折/尾声舞台底图，1280x720 拉伸使台板地平线对齐 y=560",
+      "supplied_by": "scheduler",
+      "manifest_size": "1280x1280"
+    },
+    {
+      "path": "game/assets/seedream/bg-ending.png",
+      "manifest_id": "bg-ending",
+      "usage": "结局页背景",
+      "supplied_by": "scheduler",
+      "manifest_size": "1280x1280"
+    },
+    {
+      "path": "game/assets/seedream/hero-azhao.png",
+      "manifest_id": "hero-azhao",
+      "usage": "主角贴图：640px 预处理、四角底色键色去底、密度裁边后按 hero_x/facing/受击状态摆放；首次上台时处理；另报告 gameSprites/gameBounds",
+      "supplied_by": "scheduler",
+      "manifest_size": "1280x1280"
+    },
+    {
+      "path": "game/assets/seedream/foe-set.png",
+      "manifest_id": "foe-set",
+      "usage": "刀手（左）与黑将军（右）同图去底后按中缝切分，分别用于第 2、3 折",
+      "supplied_by": "scheduler",
+      "manifest_size": "1280x1280"
+    }
+  ],
+  "verification": {
+    "done_in_this_stage": [
+      "按 build/attempt-01/report.json 与 qa/attempt-01/failure.json 复现并定位构建阻断：gui/theme/custom_font 在 ThemeDB 启动期加载、早于首次字体导入。",
+      "从 project.godot 移除该设置；全仓检索确认工程没有其它启动期字体/主题资源引用。",
+      "UiFont 改为运行时加载（ResourceLoader → FontFile；FileAccess 原始 otf 字节兜底）并安装 ThemeDB.fallback_font；Game._ready() 先于 StageView/HUD 调用。",
+      "检索 Hud.gd / StageView.gd 全部 draw_string / draw_multiline_string，均使用 UiFont.get_font()；ThemeDB.fallback_font 仅在 UiFont.gd。",
+      "核对可复测文案：标题 借影 94px、HUD 心火 22px，与 design/browser_plan.json ui_text 一致；台词/操作提示/按钮同字体。",
+      "核对 data-game-state 字段顺序、五条预期值、输入映射与折次数据未改动；新增 dataset.gameFont 为额外诊断属性。",
+      "核对导出预设：名称 Web、platform Web、thread_support=false、extensions_support=false、gl_compatibility。"
+    ],
+    "not_run_here": [
+      "Godot 编辑器导入与 Web 导出（调度负责）。本次改动正是修复上一次该步骤的阻断，需调度复跑 --import 确认无 ERROR。",
+      "浏览器 Playwright 实测、data-game-state 逐字比对、data-gameFont 读取与截图 OCR（调度负责）。",
+      "工作副本无字体二进制与 Seedream PNG；字体与贴图由调度按清单在导出前注入。"
+    ],
+    "notes_for_scheduler": [
+      "导出前必须放入 game/assets/fonts/SourceHanSansCN-Regular.otf 与许可证，再执行 --import；本次已不再有启动期字体加载，--import 不应再报 No loader found / initialize_theme。",
+      "素材注入保持 assets/asset_manifest.json 的 4 张 PNG 到 game/assets/seedream/ 对应路径。",
+      "页面就绪后先读 dataset.gameFont：期望 loaded=true（source=import 或 raw）；loaded=false 时不要只凭截图判断，直接回交字体注入问题。",
+      "截图验收请检查标题 借影、HUD 心火、标题按钮、底部操作提示、台词框、暂停/失败/结局页中文；缺字框或乱码即返修。",
+      "状态与画面验收条件冻结，请使用 design/browser_plan.json 原样执行。"
+    ]
+  }
+}

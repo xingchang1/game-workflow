@@ -1,0 +1,34 @@
+{
+  "source": "godot_cli",
+  "commands": [
+    {
+      "argv": [
+        "[LOCAL_PATH]",
+        "--headless",
+        "--path",
+        "[LOCAL_PATH]",
+        "--log-file",
+        "[LOCAL_PATH]",
+        "--import"
+      ],
+      "exit_code": 0,
+      "output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n[   0% ] first_scan_filesystem | Started 项目初始化 (5 steps)\n[   0% ] first_scan_filesystem | 正在扫描文件结构……\n[  16% ] first_scan_filesystem | 正在加载全局类名……\n[  33% ] first_scan_filesystem | 正在校验 GDExtension……\n[  50% ] first_scan_filesystem | 正在创建自动加载脚本……\n[  66% ] first_scan_filesystem | 正在初始化插件……\n[  83% ] first_scan_filesystem | 正在启动文件扫描……\n[ DONE ] first_scan_filesystem\n\n[   0% ] loading_editor_layout | Started 正在加载编辑器 (5 steps)\n[   0% ] loading_editor_layout | 正在加载编辑器布局……\n[  16% ] loading_editor_layout | 正在加载停靠面板……\n[  33% ] loading_editor_layout | 正在重新打开场景……\n[  50% ] loading_editor_layout | 正在加载中央编辑器布局……\n[  66% ] loading_editor_layout | 正在加载插件窗口布局……\n[  83% ] loading_editor_layout | 编辑器布局就绪。\n[ DONE ] loading_editor_layout\n\n"
+    },
+    {
+      "argv": [
+        "[LOCAL_PATH]",
+        "--headless",
+        "--path",
+        "[LOCAL_PATH]",
+        "--log-file",
+        "[LOCAL_PATH]",
+        "--export-release",
+        "Web",
+        "[LOCAL_PATH]"
+      ],
+      "exit_code": 0,
+      "output": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org\n\n[   0% ] first_scan_filesystem | Started 项目初始化 (5 steps)\n[   0% ] first_scan_filesystem | 正在扫描文件结构……\n[  16% ] first_scan_filesystem | 正在加载全局类名……\n[  33% ] first_scan_filesystem | 正在校验 GDExtension……\n[  50% ] first_scan_filesystem | 正在创建自动加载脚本……\n[  66% ] first_scan_filesystem | 正在初始化插件……\n[  83% ] first_scan_filesystem | 正在启动文件扫描……\n[ DONE ] first_scan_filesystem\n\n[   0% ] savepack | Started 打包中 (102 steps)\n[   1% ] savepack | 正在保存文件：res://.godot/imported/SourceHanSansCN-Regular.otf-afef8232b893cc5cf3890aad7a9c1a3a.fontdata\n[   1% ] savepack | 正在保存文件：res://assets/fonts/SourceHanSansCN-Regular.otf.import\n[   9% ] savepack | 正在保存文件：res://.godot/imported/bg-ending.png-2914248a88c948c45ead7b6b443ae4cd.ctex\n[   9% ] savepack | 正在保存文件：res://assets/seedream/bg-ending.png.import\n[  17% ] savepack | 正在保存文件：res://.godot/imported/bg-stage.png-e39aa3482db1dca51eece45a8c6554fb.ctex\n[  17% ] savepack | 正在保存文件：res://assets/seedream/bg-stage.png.import\n[  26% ] savepack | 正在保存文件：res://.godot/imported/foe-set.png-23a2c107dcaa049211f10c8c3c3c1779.ctex\n[  26% ] savepack | 正在保存文件：res://assets/seedream/foe-set.png.import\n[  33% ] savepack | 正在保存文件：res://.godot/imported/hero-azhao.png-f3a86127d72c814f966f938b8345fc5b.ctex\n[  33% ] savepack | 正在保存文件：res://assets/seedream/hero-azhao.png.import\n[  41% ] savepack | 正在保存文件：res://.godot/exported/133200997/export-4a24720ee5e787dbe30abc634fa3679d-Main.scn\n[  50% ] savepack | 正在保存文件：res://scripts/AudioSynth.gdc\n[  58% ] savepack | 正在保存文件：res://scripts/Game.gdc\n[  66% ] savepack | 正在保存文件：res://scripts/Hud.gdc\n[  74% ] savepack | 正在保存文件：res://scripts/StageView.gdc\n[  82% ] savepack | 正在保存文件：res://scripts/UiFont.gdc\n[  90% ] savepack | 正在保存文件：res://assets/fonts/OFL-SourceHanSans.txt\n[  90% ] savepack | 正在保存文件：res://scenes/Main.tscn.remap\n[  90% ] savepack | 正在保存文件：res://scripts/AudioSynth.gd.remap\n[  90% ] savepack | 正在保存文件：res://scripts/Game.gd.remap\n[  90% ] savepack | 正在保存文件：res://scripts/Hud.gd.remap\n[  90% ] savepack | 正在保存文件：res://scripts/StageView.gd.remap\n[  90% ] savepack | 正在保存文件：res://scripts/UiFont.gd.remap\n[  90% ] savepack | 正在保存文件：res://.godot/global_script_class_cache.cfg\n[  90% ] savepack | 正在保存文件：res://.godot/uid_cache.bin\n[  90% ] savepack | 正在保存文件：res://project.binary\n[ DONE ] savepack\n\n"
+    }
+  ],
+  "status": "passed"
+}

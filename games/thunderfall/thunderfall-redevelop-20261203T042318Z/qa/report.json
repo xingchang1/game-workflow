@@ -1,0 +1,433 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "id": "load",
+      "expected": "hangar",
+      "steps": [],
+      "status": "passed",
+      "actual": "hangar",
+      "seconds": 1.42,
+      "screenshot": "load.png",
+      "ui_text_result": {
+        "source": "web_screenshot_ocr",
+        "status": "passed",
+        "expected": [
+          "天穹远征"
+        ],
+        "missing": [],
+        "recognized": [
+          {
+            "text": "THUNDERFALL//天宫远征",
+            "confidence": 0.906
+          },
+          {
+            "text": "天穹远征",
+            "confidence": 0.991
+          },
+          {
+            "text": "五关向弹幕·首领远征·擦弹蓄能",
+            "confidence": 0.919
+          },
+          {
+            "text": "选择战机",
+            "confidence": 0.99
+          },
+          {
+            "text": "切换",
+            "confidence": 0.994
+          },
+          {
+            "text": "F-01",
+            "confidence": 0.979
+          },
+          {
+            "text": "P-02",
+            "confidence": 0.903
+          },
+          {
+            "text": "B-03",
+            "confidence": 0.971
+          },
+          {
+            "text": "鹰华",
+            "confidence": 0.668
+          },
+          {
+            "text": "棱镜",
+            "confidence": 0.988
+          },
+          {
+            "text": "堡垒",
+            "confidence": 0.999
+          },
+          {
+            "text": "后掠翼",
+            "confidence": 0.901
+          },
+          {
+            "text": "前掠翼",
+            "confidence": 0.919
+          },
+          {
+            "text": "宽体重装",
+            "confidence": 0.998
+          },
+          {
+            "text": "机体5",
+            "confidence": 0.998
+          },
+          {
+            "text": "机体4",
+            "confidence": 0.998
+          },
+          {
+            "text": "机体7",
+            "confidence": 0.998
+          },
+          {
+            "text": "护盾2",
+            "confidence": 0.927
+          },
+          {
+            "text": "护盾2",
+            "confidence": 0.98
+          },
+          {
+            "text": "护盾3",
+            "confidence": 0.981
+          },
+          {
+            "text": "速度330",
+            "confidence": 0.989
+          },
+          {
+            "text": "速度300",
+            "confidence": 0.998
+          },
+          {
+            "text": "速度260",
+            "confidence": 0.997
+          },
+          {
+            "text": "炸弹2",
+            "confidence": 0.991
+          },
+          {
+            "text": "炸弹2",
+            "confidence": 0.993
+          },
+          {
+            "text": "炸弹3",
+            "confidence": 0.995
+          },
+          {
+            "text": "武器脉冲",
+            "confidence": 0.997
+          },
+          {
+            "text": "武器激光",
+            "confidence": 0.991
+          },
+          {
+            "text": "武器脉冲",
+            "confidence": 0.998
+          },
+          {
+            "text": "已选择",
+            "confidence": 0.979
+          },
+          {
+            "text": "自动开火，贴近敌弹擦过可积票超载·受击会打断连击",
+            "confidence": 0.916
+          },
+          {
+            "text": "炸弹用于脱·超载用于反打·机体与护盾来自实时状态",
+            "confidence": 0.903
+          },
+          {
+            "text": "主力机预货",
+            "confidence": 0.916
+          },
+          {
+            "text": "第1关晨海港→第5关天弯核心",
+            "confidence": 0.949
+          },
+          {
+            "text": "出击ENTER",
+            "confidence": 0.985
+          },
+          {
+            "text": "验收模式T",
+            "confidence": 0.998
+          }
+        ]
+      }
+    },
+    {
+      "id": "input",
+      "expected": "moved",
+      "steps": [
+        {
+          "action": "press",
+          "key": "t"
+        },
+        {
+          "action": "hold",
+          "key": "ArrowLeft",
+          "ms": 600
+        }
+      ],
+      "status": "passed",
+      "actual": "moved",
+      "seconds": 0.722,
+      "screenshot": "input.png",
+      "ui_text_result": {
+        "source": "web_screenshot_ocr",
+        "status": "passed",
+        "expected": [
+          "晨曦海港"
+        ],
+        "missing": [],
+        "recognized": [
+          {
+            "text": "机体5",
+            "confidence": 1.0
+          },
+          {
+            "text": "晨曦海港",
+            "confidence": 0.998
+          },
+          {
+            "text": "分数000000",
+            "confidence": 0.998
+          },
+          {
+            "text": "护盾2",
+            "confidence": 0.997
+          },
+          {
+            "text": "验收00:00/00:12",
+            "confidence": 0.963
+          },
+          {
+            "text": "连击×1.0",
+            "confidence": 0.938
+          },
+          {
+            "text": "炸弹2",
+            "confidence": 0.995
+          },
+          {
+            "text": "武器脉冲Lv.1",
+            "confidence": 0.956
+          },
+          {
+            "text": "空格炸弹，E粗载",
+            "confidence": 0.797
+          },
+          {
+            "text": "超鞋0%",
+            "confidence": 0.795
+          },
+          {
+            "text": "P智停·Shit慢速",
+            "confidence": 0.846
+          }
+        ]
+      }
+    },
+    {
+      "id": "bomb",
+      "expected": "bomb-used",
+      "steps": [
+        {
+          "action": "press",
+          "key": "Space"
+        }
+      ],
+      "status": "passed",
+      "actual": "bomb-used",
+      "seconds": 0.033,
+      "screenshot": "bomb.png"
+    },
+    {
+      "id": "win",
+      "expected": "victory",
+      "steps": [
+        {
+          "action": "hold",
+          "key": "ArrowRight",
+          "ms": 5000
+        },
+        {
+          "action": "press",
+          "key": "Space"
+        },
+        {
+          "action": "hold",
+          "key": "ArrowLeft",
+          "ms": 4000
+        },
+        {
+          "action": "press",
+          "key": "Space"
+        },
+        {
+          "action": "hold",
+          "key": "ArrowRight",
+          "ms": 3000
+        }
+      ],
+      "status": "passed",
+      "actual": "victory",
+      "seconds": 12.267,
+      "screenshot": "win.png"
+    },
+    {
+      "id": "paused",
+      "expected": "paused",
+      "steps": [
+        {
+          "action": "press",
+          "key": "r"
+        },
+        {
+          "action": "hold",
+          "key": "ArrowUp",
+          "ms": 400
+        },
+        {
+          "action": "press",
+          "key": "t"
+        },
+        {
+          "action": "hold",
+          "key": "ArrowUp",
+          "ms": 400
+        },
+        {
+          "action": "press",
+          "key": "p"
+        }
+      ],
+      "status": "passed",
+      "actual": "paused",
+      "seconds": 1.094,
+      "screenshot": "paused.png"
+    },
+    {
+      "id": "lose",
+      "expected": "gameover",
+      "steps": [
+        {
+          "action": "press",
+          "key": "p"
+        },
+        {
+          "action": "hold",
+          "key": "ArrowUp",
+          "ms": 400
+        },
+        {
+          "action": "press",
+          "key": "k"
+        }
+      ],
+      "status": "passed",
+      "actual": "gameover",
+      "seconds": 0.614,
+      "screenshot": "lose.png"
+    }
+  ],
+  "console": [
+    {
+      "level": "log",
+      "text": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+    },
+    {
+      "level": "log",
+      "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+    },
+    {
+      "level": "log",
+      "text": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+    },
+    {
+      "level": "error",
+      "text": "WARNING: /root/Main/@Node@2/@AudioStreamPlayer@3 is trying to play a sample from a stream that cannot be sampled."
+    },
+    {
+      "level": "error",
+      "text": "   at: play_basic (scene/audio/audio_stream_player_internal.cpp:171)"
+    },
+    {
+      "level": "warning",
+      "text": "[.WebGL-0x782402176800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "level": "warning",
+      "text": "[.WebGL-0x782402176800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "level": "warning",
+      "text": "[.WebGL-0x782402176800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "level": "warning",
+      "text": "[.WebGL-0x782402176800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    }
+  ],
+  "page_errors": [],
+  "browser_version": "159.0.8154.6",
+  "runtime_errors": [],
+  "source": "playwright_real_browser",
+  "scope": "production",
+  "viewport": {
+    "width": 960,
+    "height": 640
+  },
+  "browser_status": "passed",
+  "attempt": 1,
+  "build_report": "build/report.json",
+  "browser_report": "qa/attempt-01/browser.json",
+  "game_sha256": {
+    "game/assets/fonts/OFL-SourceHanSans.txt": "fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2",
+    "game/assets/fonts/SourceHanSansCN-Regular.otf": "e2bc8a2e7f37474b774fff8db758681ece40bb6947a90d571bce9dd60671a8e4",
+    "game/assets/fonts/SourceHanSansCN-Regular.otf.import": "26c823d647f960a8efd2aee0303aff1ea4912cce6de3dadc00d4c87c748858fc",
+    "game/assets/seedream/bg-stage-sky.png": "6f002231b428425a6a1be5daae32747519f99b8cbced34faff5876504ab0ac9c",
+    "game/assets/seedream/bg-stage-sky.png.import": "4f035b272b0b57b51cd9471a4a6ad579f0a54d9abe0a49f64d105dc35ffdf59d",
+    "game/assets/seedream/boss-flagship.png": "8556af6549223336ed893ba809a15a941526aeece2c5b3082569a1e5f8bd88de",
+    "game/assets/seedream/boss-flagship.png.import": "21694828cd93d134ab81944038c1b6854497d085218ef5163974f0a34125bac1",
+    "game/assets/seedream/ship-player-set.png": "de7cfa8316cd864ef3af1f6dfb9ca6105ea9abc10f1a9588adb9001ca3f60e05",
+    "game/assets/seedream/ship-player-set.png.import": "990fb6ebe7a811bebb980ca5047e19df32a3521c5d511c1dfebda5abdaffa8e2",
+    "game/export_presets.cfg": "6602de9d7295cfd9b7018d32ff16be1c6d5be8fce4f60fe450999c894c71800d",
+    "game/icon.svg": "f4d032d8c4529ae3f4ae4c89852e3aef377ba0af569b2cc5f7a5be29da674560",
+    "game/icon.svg.import": "f4eda587aa698d609873c6acccdd4c53cd534443de0424f5445bd3f4a5be80d7",
+    "game/project.godot": "a463264290a5576433996d0313be609f990b382f2b9a3d9fd351f9c9e407201b",
+    "game/scenes/main.tscn": "b9c73fa3b516e202c114610074685db46ddae77dd0460179b8fe6057d553fc1a",
+    "game/scripts/game_assets.gd": "96044b4690fb8d4781938801baaf86c864831c8e23e75192540c3314053ef073",
+    "game/scripts/game_assets.gd.uid": "9933a4f22149b904c7385814e79b8ec8594433f25a901575b6c4d814c4e880a2",
+    "game/scripts/game_world.gd": "2cd200ce92e55295a3ae2d62e7a221f0370935333ab69a766d6e0b6f48e60de7",
+    "game/scripts/game_world.gd.uid": "e468e866571a2e5eaeb44c10d156ed919feea4273c9576ea53e9d9d0b45253aa",
+    "game/scripts/hud.gd": "514bac11239e29024228ea676fa0ee82bbcaaa37ae2ad1f0f68d1dec1adaaa37",
+    "game/scripts/hud.gd.uid": "6372f1c6682f46955720c17339c511dade627de0e36ea6a6ac9423d320b82516",
+    "game/scripts/hud_bars.gd": "f2003992dd9e04f45159361e4f54624dfb7d42326b051f39cf60656863db792c",
+    "game/scripts/hud_bars.gd.uid": "23ccf551bbff4a57c78e54f70743ee2444185d76b31fe8bea291923a5bcfdc39",
+    "game/scripts/main.gd": "4d6044cec26338f44860df5699e9bb3b0d73289b6ddec4b68cbc8518a3acdb24",
+    "game/scripts/main.gd.uid": "01dfcdad7c6c8e8f10960d31e6b686a5e696a8b3d19f2bf0e1cd32bedcb47ad6",
+    "game/scripts/synth_audio.gd": "6a84da4edbeeafc13442c18951204df38d4cdb23dc16e0b36a5ad2584df167f1",
+    "game/scripts/synth_audio.gd.uid": "e10d9a12b4abe17963f0e9458252d5647ac4dd9326f2870788392ccbf5f10c92"
+  },
+  "web_sha256": {
+    "index.apple-touch-icon.png": "3210b743b339ad874ca70f428512f44944cd6b5f32ba118b6df8155f2ad20643",
+    "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+    "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+    "index.html": "87888e59e68a4d20aaa6e94dc0a5c14eebf182fe21603a01f0de8e79c961fe2b",
+    "index.icon.png": "9e236585fe137fcb7fdc16dcc538c7cfed29022608bb5fd2c85894add606047f",
+    "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+    "index.pck": "c8d3be21fb2d746820efb09a52bb4a619224defceb9dfd806e28c500a8982535",
+    "index.png": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+    "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+  }
+}

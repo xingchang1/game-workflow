@@ -1,0 +1,308 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "id": "load",
+      "expected": "{\"scene\":\"title\",\"act\":0,\"state\":\"play\",\"paused\":false,\"hp\":5,\"max_hp\":5,\"oil\":100,\"wick\":235,\"shadow\":\"small\",\"charging\":false,\"enemy\":\"none\",\"enemy_hp\":0,\"thread\":\"intact\",\"hero_x\":205,\"parries\":0,\"hits\":0,\"retries\":0,\"scene_id\":\"\",\"ending\":\"\"}",
+      "steps": [],
+      "status": "passed",
+      "actual": "{\"scene\":\"title\",\"act\":0,\"state\":\"play\",\"paused\":false,\"hp\":5,\"max_hp\":5,\"oil\":100,\"wick\":235,\"shadow\":\"small\",\"charging\":false,\"enemy\":\"none\",\"enemy_hp\":0,\"thread\":\"intact\",\"hero_x\":205,\"parries\":0,\"hits\":0,\"retries\":0,\"scene_id\":\"\",\"ending\":\"\"}",
+      "seconds": 1.071,
+      "screenshot": "load.png",
+      "ui_text_result": {
+        "source": "web_screenshot_ocr",
+        "status": "passed",
+        "expected": [
+          "借影"
+        ],
+        "missing": [],
+        "recognized": [
+          {
+            "text": "借影",
+            "confidence": 1.0
+          },
+          {
+            "text": "散场之后，三折断线",
+            "confidence": 0.998
+          },
+          {
+            "text": "开始正篇",
+            "confidence": 1.0
+          },
+          {
+            "text": "续演·还名折",
+            "confidence": 0.998
+          },
+          {
+            "text": "←/→或A/D走位·J出枪·K架枪·L移灯·空格闪步",
+            "confidence": 0.996
+          },
+          {
+            "text": "台词按空格推进·失败后空格重新登台",
+            "confidence": 0.999
+          },
+          {
+            "text": "皮影戏·一局约五至十分钟",
+            "confidence": 0.996
+          }
+        ]
+      }
+    },
+    {
+      "id": "input",
+      "expected": "{\"scene\":\"fight\",\"act\":0,\"state\":\"play\",\"paused\":false,\"hp\":5,\"max_hp\":5,\"oil\":100,\"wick\":235,\"shadow\":\"small\",\"charging\":false,\"enemy\":\"none\",\"enemy_hp\":0,\"thread\":\"intact\",\"hero_x\":205,\"parries\":0,\"hits\":0,\"retries\":0,\"scene_id\":\"\",\"ending\":\"\"}",
+      "steps": [
+        {
+          "action": "click",
+          "x": 640,
+          "y": 498
+        },
+        {
+          "action": "press",
+          "key": "Space"
+        },
+        {
+          "action": "press",
+          "key": "Space"
+        },
+        {
+          "action": "press",
+          "key": "Space"
+        },
+        {
+          "action": "press",
+          "key": "Space"
+        }
+      ],
+      "framing": [
+        {
+          "max_size": [
+            360,
+            320
+          ],
+          "id": "hero",
+          "area": [
+            0,
+            95,
+            1280,
+            541
+          ]
+        }
+      ],
+      "status": "passed",
+      "framing_results": [
+        {
+          "id": "hero",
+          "actual": [
+            93,
+            260,
+            304,
+            300
+          ],
+          "status": "passed"
+        }
+      ],
+      "actual": "{\"scene\":\"fight\",\"act\":0,\"state\":\"play\",\"paused\":false,\"hp\":5,\"max_hp\":5,\"oil\":100,\"wick\":235,\"shadow\":\"small\",\"charging\":false,\"enemy\":\"none\",\"enemy_hp\":0,\"thread\":\"intact\",\"hero_x\":205,\"parries\":0,\"hits\":0,\"retries\":0,\"scene_id\":\"\",\"ending\":\"\"}",
+      "seconds": 0.941,
+      "screenshot": "input.png",
+      "ui_text_result": {
+        "source": "web_screenshot_ocr",
+        "status": "passed",
+        "expected": [
+          "心火"
+        ],
+        "missing": [],
+        "recognized": [
+          {
+            "text": "第1折·借灯",
+            "confidence": 0.998
+          },
+          {
+            "text": "走近红线",
+            "confidence": 0.998
+          },
+          {
+            "text": "灯油练习",
+            "confidence": 0.999
+          },
+          {
+            "text": "心火",
+            "confidence": 0.998
+          },
+          {
+            "text": "灯气",
+            "confidence": 0.997
+          },
+          {
+            "text": "100",
+            "confidence": 0.999
+          },
+          {
+            "text": "小影·贴地，灯气回",
+            "confidence": 0.999
+          },
+          {
+            "text": "红线",
+            "confidence": 0.998
+          },
+          {
+            "text": "枪位",
+            "confidence": 0.995
+          },
+          {
+            "text": "J出枪0.3秒上挑·K架枪·L移灯",
+            "confidence": 0.998
+          },
+          {
+            "text": "走近红线，按L移灯放大枪影，按住」蓄满再松手上挑",
+            "confidence": 0.992
+          },
+          {
+            "text": "空格+方向闪步·Q回灯·E灯芯·ESc幕间",
+            "confidence": 0.953
+          }
+        ]
+      }
+    },
+    {
+      "id": "paused",
+      "expected": "{\"scene\":\"fight\",\"act\":0,\"state\":\"play\",\"paused\":true,\"hp\":5,\"max_hp\":5,\"oil\":100,\"wick\":235,\"shadow\":\"small\",\"charging\":false,\"enemy\":\"none\",\"enemy_hp\":0,\"thread\":\"intact\",\"hero_x\":205,\"parries\":0,\"hits\":0,\"retries\":0,\"scene_id\":\"\",\"ending\":\"\"}",
+      "steps": [
+        {
+          "action": "press",
+          "key": "Escape"
+        }
+      ],
+      "status": "passed",
+      "actual": "{\"scene\":\"fight\",\"act\":0,\"state\":\"play\",\"paused\":true,\"hp\":5,\"max_hp\":5,\"oil\":100,\"wick\":235,\"shadow\":\"small\",\"charging\":false,\"enemy\":\"none\",\"enemy_hp\":0,\"thread\":\"intact\",\"hero_x\":205,\"parries\":0,\"hits\":0,\"retries\":0,\"scene_id\":\"\",\"ending\":\"\"}",
+      "seconds": 0.198,
+      "screenshot": "paused.png"
+    },
+    {
+      "id": "resume",
+      "expected": "{\"scene\":\"fight\",\"act\":0,\"state\":\"play\",\"paused\":false,\"hp\":5,\"max_hp\":5,\"oil\":100,\"wick\":235,\"shadow\":\"small\",\"charging\":false,\"enemy\":\"none\",\"enemy_hp\":0,\"thread\":\"intact\",\"hero_x\":205,\"parries\":0,\"hits\":0,\"retries\":0,\"scene_id\":\"\",\"ending\":\"\"}",
+      "steps": [
+        {
+          "action": "press",
+          "key": "Escape"
+        }
+      ],
+      "status": "passed",
+      "actual": "{\"scene\":\"fight\",\"act\":0,\"state\":\"play\",\"paused\":false,\"hp\":5,\"max_hp\":5,\"oil\":100,\"wick\":235,\"shadow\":\"small\",\"charging\":false,\"enemy\":\"none\",\"enemy_hp\":0,\"thread\":\"intact\",\"hero_x\":205,\"parries\":0,\"hits\":0,\"retries\":0,\"scene_id\":\"\",\"ending\":\"\"}",
+      "seconds": 0.233,
+      "screenshot": "resume.png"
+    },
+    {
+      "id": "cut-thread",
+      "expected": "{\"scene\":\"story\",\"act\":0,\"state\":\"play\",\"paused\":false,\"hp\":5,\"max_hp\":5,\"oil\":100,\"wick\":235,\"shadow\":\"big\",\"charging\":false,\"enemy\":\"none\",\"enemy_hp\":0,\"thread\":\"cut\",\"hero_x\":563,\"parries\":0,\"hits\":0,\"retries\":0,\"scene_id\":\"act0-end\",\"ending\":\"\"}",
+      "steps": [
+        {
+          "action": "hold",
+          "key": "ArrowRight",
+          "ms": 1600
+        },
+        {
+          "action": "press",
+          "key": "KeyL"
+        },
+        {
+          "action": "hold",
+          "key": "KeyJ",
+          "ms": 900
+        }
+      ],
+      "status": "passed",
+      "actual": "{\"scene\":\"story\",\"act\":0,\"state\":\"play\",\"paused\":false,\"hp\":5,\"max_hp\":5,\"oil\":100,\"wick\":235,\"shadow\":\"big\",\"charging\":false,\"enemy\":\"none\",\"enemy_hp\":0,\"thread\":\"cut\",\"hero_x\":563,\"parries\":0,\"hits\":0,\"retries\":0,\"scene_id\":\"act0-end\",\"ending\":\"\"}",
+      "seconds": 3.701,
+      "screenshot": "cut-thread.png"
+    }
+  ],
+  "console": [
+    {
+      "level": "log",
+      "text": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+    },
+    {
+      "level": "log",
+      "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+    },
+    {
+      "level": "log",
+      "text": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+    },
+    {
+      "level": "error",
+      "text": "WARNING: /root/Main/AudioSynth/@AudioStreamPlayer@2 is trying to play a sample from a stream that cannot be sampled."
+    },
+    {
+      "level": "error",
+      "text": "   at: play_basic (scene/audio/audio_stream_player_internal.cpp:171)"
+    },
+    {
+      "level": "warning",
+      "text": "[.WebGL-0x4584024f5c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "level": "warning",
+      "text": "[.WebGL-0x4584024f5c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "level": "warning",
+      "text": "[.WebGL-0x4584024f5c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "level": "warning",
+      "text": "[.WebGL-0x4584024f5c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    }
+  ],
+  "page_errors": [],
+  "browser_version": "159.0.8154.6",
+  "runtime_errors": [],
+  "source": "playwright_real_browser",
+  "scope": "production",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "browser_status": "passed",
+  "attempt": 2,
+  "build_report": "build/report.json",
+  "browser_report": "qa/attempt-02/browser.json",
+  "game_sha256": {
+    "game/assets/fonts/OFL-SourceHanSans.txt": "fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2",
+    "game/assets/fonts/SourceHanSansCN-Regular.otf": "e2bc8a2e7f37474b774fff8db758681ece40bb6947a90d571bce9dd60671a8e4",
+    "game/assets/fonts/SourceHanSansCN-Regular.otf.import": "81b11566fe076010ceb433a97c139d4471364bf5876f11f87ff3cff2e984b4b1",
+    "game/assets/seedream/bg-ending.png": "2ea41121c93b1ef9c5dbc5ffc8bc3d02bd5f08388a401bbc21a2144ed5bbf703",
+    "game/assets/seedream/bg-ending.png.import": "7b207a5c1d8d9cf5315503d28e9596a0945ac21a9753897c4fb5730b6338b76d",
+    "game/assets/seedream/bg-stage.png": "71965119477f584d7e03c4dfbec204bbf4e5509feebd91843881cc9110bee2ef",
+    "game/assets/seedream/bg-stage.png.import": "f90b75a8a41f6deedfb0a0fb9747518cbf76915273bfc7ce16d1cd67c8178207",
+    "game/assets/seedream/foe-set.png": "bf024486f8354046c1dae5904d909d1e85e9e7168639596cc38f27386be7ebaa",
+    "game/assets/seedream/foe-set.png.import": "6428a600eb8dfacf9b8f0af2d6b6f1390d03690c1d798089728719580c8e46c8",
+    "game/assets/seedream/hero-azhao.png": "c76d3ce14efe0be4dc8d3a925e71d73d4a3346a7e0e9420d7eacf5d35be9387e",
+    "game/assets/seedream/hero-azhao.png.import": "b55e58e637b7ab0a827505c1b4fada90a4e9fd5b4c131da0417be3b88a24c444",
+    "game/export_presets.cfg": "4a4b8ebcefc05eb06f62af6376873d5e69938f73e7dec14353beff50a34a2d8e",
+    "game/project.godot": "922b47e41b307c4e5868e964af6809f19b5730bdecc52943eb02eb392dc13e71",
+    "game/scenes/Main.tscn": "055cb8fec2d84489974c7340e57f6b9b6901e0eabc0fa974574ad94fb4fd5af3",
+    "game/scripts/AudioSynth.gd": "f5d7c62baef0b3b2203b9d9163879f502e326525bc6196eba5d79c1104fc66a7",
+    "game/scripts/AudioSynth.gd.uid": "3dbf03103a0a790a1a1860a88dd2e0f862858a1a0729197d364554848244d4b7",
+    "game/scripts/Game.gd": "3d64293c3045599d7ec4d3a9a9b90dfaa8bc6341015b249574ac131aa08a1701",
+    "game/scripts/Game.gd.uid": "2830306c4f1af16a80a0284d3b1d47a2e0650bc326f7d67084947a4436e26634",
+    "game/scripts/Hud.gd": "e357da8aad335acdf995a94424db5a30a66b25ad0612db965157fc9743343a89",
+    "game/scripts/Hud.gd.uid": "6b4626d2e17da1c576c82c3fad542624cd0807f2fdc901f7382950239b5f6ad2",
+    "game/scripts/StageView.gd": "02dd9a1bb16662c7bc5f947f12880cabc62f0b38a53a14eccacd66eb8a3644d6",
+    "game/scripts/StageView.gd.uid": "bf42d1117cdd8f2960deb244e7fc2b2a13f02e088528ec620d2189c4fefb5652",
+    "game/scripts/UiFont.gd": "e130a41ea30fd8643f911504fa15ce348c986dce63f3b3cf664555f5d0dd9425",
+    "game/scripts/UiFont.gd.uid": "68f4ef5b5b2ce3a51b262b7112800222713843897ac1ac410c761b12c2d34c7e"
+  },
+  "web_sha256": {
+    "index.apple-touch-icon.png": "01d4f63e525941e06ce74f5187dad030d20a8d52a07ce365ae4e94af97a3b1f5",
+    "index.audio.position.worklet.js": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+    "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+    "index.html": "2428ede6b10e59083c0eb2523453cc42786f56d614b3f1a9f67ad1f760f5ef5b",
+    "index.icon.png": "ad3c35ad0facf487c618204bd98db543034fc95224eadc7f08c7a9ff38d5b3b5",
+    "index.js": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba",
+    "index.pck": "d6db28704fe0dd36ca393ced72d075ff35d529e5d0db4ac84c64c4272da48a20",
+    "index.png": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+    "index.wasm": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+  }
+}

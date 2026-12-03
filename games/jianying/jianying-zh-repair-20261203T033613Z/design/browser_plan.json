@@ -1,0 +1,116 @@
+{
+  "surface": "canvas",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "state_source": "document.documentElement.dataset.gameState，由游戏每帧经 JavaScriptBridge 从真实玩法状态序列化写入。验收用逐字相等的比对，因此每个 expected 都是完整 JSON 字符串，字段顺序固定为 scene,act,state,paused,hp,max_hp,oil,wick,shadow,charging,enemy,enemy_hp,thread,hero_x,parries,hits,retries,scene_id,ending。",
+  "implementation_rules": [
+    "状态里只放整数值；灯气 oil 取整，灯油 wick 为剩余整秒。为使 expected 可复现，以下三条规则必须实现：",
+    "第 1 折（act 0）不计灯油，wick 全程保持 235；小影下灯气 oil 维持 100 上限。",
+    "第 1 折的金印有吸附：hero_x 进入 563±20 后停在 563，主角走位速度 260 px/s，按住右方向键 1600 ms 必然吸附到位。",
+    "每折收场（进入 story 场景）时灯气回满 100、灯油按新一折重置为 235，心火不变，hero_x 保持断线位置。",
+    "断面判定：大影下 hero_x=563 时枪尖恰在红线 x=750，按住 J 超过 0.30 s 后松手上挑即断线；0.85 s 后切到收场台词。",
+    "按键：Space 推进台词，Escape 幕间暂停，L 移灯，J 出枪（按住≥0.30 s 松手为上挑）。"
+  ],
+  "cases": [
+    {
+      "id": "load",
+      "expected": "{\"scene\":\"title\",\"act\":0,\"state\":\"play\",\"paused\":false,\"hp\":5,\"max_hp\":5,\"oil\":100,\"wick\":235,\"shadow\":\"small\",\"charging\":false,\"enemy\":\"none\",\"enemy_hp\":0,\"thread\":\"intact\",\"hero_x\":205,\"parries\":0,\"hits\":0,\"retries\":0,\"scene_id\":\"\",\"ending\":\"\"}",
+      "steps": []
+    },
+    {
+      "id": "input",
+      "expected": "{\"scene\":\"fight\",\"act\":0,\"state\":\"play\",\"paused\":false,\"hp\":5,\"max_hp\":5,\"oil\":100,\"wick\":235,\"shadow\":\"small\",\"charging\":false,\"enemy\":\"none\",\"enemy_hp\":0,\"thread\":\"intact\",\"hero_x\":205,\"parries\":0,\"hits\":0,\"retries\":0,\"scene_id\":\"\",\"ending\":\"\"}",
+      "steps": [
+        {
+          "action": "click",
+          "x": 640,
+          "y": 498
+        },
+        {
+          "action": "press",
+          "key": "Space"
+        },
+        {
+          "action": "press",
+          "key": "Space"
+        },
+        {
+          "action": "press",
+          "key": "Space"
+        },
+        {
+          "action": "press",
+          "key": "Space"
+        }
+      ],
+      "framing": [
+        {
+          "max_size": [
+            360,
+            320
+          ],
+          "id": "hero",
+          "area": [
+            0,
+            95,
+            1280,
+            541
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paused",
+      "expected": "{\"scene\":\"fight\",\"act\":0,\"state\":\"play\",\"paused\":true,\"hp\":5,\"max_hp\":5,\"oil\":100,\"wick\":235,\"shadow\":\"small\",\"charging\":false,\"enemy\":\"none\",\"enemy_hp\":0,\"thread\":\"intact\",\"hero_x\":205,\"parries\":0,\"hits\":0,\"retries\":0,\"scene_id\":\"\",\"ending\":\"\"}",
+      "steps": [
+        {
+          "action": "press",
+          "key": "Escape"
+        }
+      ]
+    },
+    {
+      "id": "resume",
+      "expected": "{\"scene\":\"fight\",\"act\":0,\"state\":\"play\",\"paused\":false,\"hp\":5,\"max_hp\":5,\"oil\":100,\"wick\":235,\"shadow\":\"small\",\"charging\":false,\"enemy\":\"none\",\"enemy_hp\":0,\"thread\":\"intact\",\"hero_x\":205,\"parries\":0,\"hits\":0,\"retries\":0,\"scene_id\":\"\",\"ending\":\"\"}",
+      "steps": [
+        {
+          "action": "press",
+          "key": "Escape"
+        }
+      ]
+    },
+    {
+      "id": "cut-thread",
+      "expected": "{\"scene\":\"story\",\"act\":0,\"state\":\"play\",\"paused\":false,\"hp\":5,\"max_hp\":5,\"oil\":100,\"wick\":235,\"shadow\":\"big\",\"charging\":false,\"enemy\":\"none\",\"enemy_hp\":0,\"thread\":\"cut\",\"hero_x\":563,\"parries\":0,\"hits\":0,\"retries\":0,\"scene_id\":\"act0-end\",\"ending\":\"\"}",
+      "steps": [
+        {
+          "action": "hold",
+          "key": "ArrowRight",
+          "ms": 1600
+        },
+        {
+          "action": "press",
+          "key": "KeyL"
+        },
+        {
+          "action": "hold",
+          "key": "KeyJ",
+          "ms": 900
+        }
+      ]
+    }
+  ],
+  "ui_text": {
+    "locale": "zh-CN",
+    "checks": {
+      "load": [
+        "借影"
+      ],
+      "input": [
+        "心火"
+      ]
+    }
+  }
+}

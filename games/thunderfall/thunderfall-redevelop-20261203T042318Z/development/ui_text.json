@@ -1,0 +1,28 @@
+{
+  "locale": "zh-CN",
+  "language": "zh-CN",
+  "font": "res://assets/fonts/SourceHanSansCN-Regular.otf",
+  "source": "design/browser_plan.json 未提供 ui_text；按交接要求在 load 与 input 两个冻结用例各登记一条实机稳定可见的中文。",
+  "checks": {
+    "load": ["天穹远征"],
+    "input": ["晨曦海港"]
+  },
+  "screens": [
+    {
+      "id": "load",
+      "case": "load",
+      "state": "hangar",
+      "text": "天穹远征",
+      "where": "机库主标题 Label，44px，位于画面上部水平居中",
+      "stable": true
+    },
+    {
+      "id": "input",
+      "case": "input",
+      "state": "moved",
+      "text": "晨曦海港",
+      "where": "战斗 HUD 顶部关卡名 Label，17px；验收模式不再向关卡名追加后缀，验收标记改在下方计时行显示",
+      "stable": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "policy": "仅使用许可及访问条款明确的单项。记录实际来源、许可证和署名，按需获取。访问被拒或条款未明确时换源。",
+  "sources": [
+    {
+      "name": "Kenney",
+      "url": "https://kenney.nl/assets",
+      "license_page": "https://kenney.nl/support",
+      "access": "在作者素材包页面核对 CC0 和官方单包下载入口，仅获取所需素材。"
+    },
+    {
+      "name": "Quaternius",
+      "url": "https://quaternius.com/",
+      "license_page": "https://quaternius.com/",
+      "access": "在作者的具体发布页核对许可与官方下载入口，选择明确许可的模型或动画。"
+    },
+    {
+      "name": "OpenGameArt",
+      "url": "https://opengameart.org/",
+      "license_page": "https://opengameart.org/content/faq",
+      "access": "逐项核对许可、署名和作者发布页的访问方式。访问权限或条款无法确认时换源。"
+    },
+    {
+      "name": "原创程序化制作",
+      "url": null,
+      "license_page": null,
+      "access": "使用本轮原创绘制、合成音效或 Blender 制作，记录生成规则、用途及输出文件哈希。"
+    }
+  ]
+}

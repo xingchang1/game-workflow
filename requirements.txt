@@ -1,0 +1,3 @@
+claude-tap==0.1.147
+Pillow>=10.4
+rapidocr_onnxruntime==1.4.4

@@ -1,0 +1,23 @@
+{
+  "language": "zh-CN",
+  "font": "res://assets/fonts/SourceHanSansCN-Regular.otf",
+  "source": "design/browser_plan.json 未提供 ui_text；按交接要求在 load 与 input 各取一个稳定可见的关键中文短语。",
+  "checks": [
+    {
+      "id": "load",
+      "case": "load",
+      "state": "hangar",
+      "texts": ["天穹远征"],
+      "screen": "机库主标题（Label，44px，位于画面上部居中）",
+      "stable": true
+    },
+    {
+      "id": "input",
+      "case": "input",
+      "state": "moved",
+      "texts": ["晨曦海港"],
+      "screen": "验收模式战斗 HUD 顶部关卡名（Label，17px）",
+      "stable": true
+    }
+  ]
+}

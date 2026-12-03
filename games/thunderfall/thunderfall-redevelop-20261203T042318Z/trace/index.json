@@ -1,0 +1,34 @@
+{
+  "source": "claude-tap",
+  "status": "verified",
+  "redaction": "not_exported",
+  "calls": 105,
+  "call_counts": {
+    "messages": 104,
+    "token_count": 1,
+    "image": 0
+  },
+  "event_counts": {
+    "build": 2,
+    "image_receipt": 3,
+    "messages": 104,
+    "playtest": 6,
+    "stage": 9,
+    "token_count": 1
+  },
+  "response_models": [
+    "deepseek-v4-1-flash-261017"
+  ],
+  "verified_stages": [
+    "develop-00",
+    "repair-01"
+  ],
+  "image_source_run": "thunderfall-godot-20261202-210424",
+  "design_source_run": "thunderfall-godot-20261202-210424",
+  "interactions": "trace/interactions.jsonl",
+  "local_database": "trace/claude-tap.sqlite3",
+  "build_report": "build/report.json",
+  "playtest_report": "qa/report.json",
+  "seedream": "trace/seedream.json",
+  "database_scope": "local_delivery"
+}

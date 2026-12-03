@@ -1,0 +1,39 @@
+{
+  "run_id": "thunderfall-redevelop-20261203T042318Z",
+  "status": "receipts_only",
+  "reused": true,
+  "http_attempts_this_run": 0,
+  "asset_receipts": [
+    {
+      "brief_id": "bg-stage-sky",
+      "path": "game/assets/seedream/bg-stage-sky.png",
+      "model": "doubao-seedream-5-5-261028",
+      "request_id": "021796217370018512ed3a70d67442f5607912a998d473638dc29",
+      "trace_id": null,
+      "source_run": "thunderfall-godot-20261202-210424",
+      "local_capture_database": null
+    },
+    {
+      "brief_id": "ship-player-set",
+      "path": "game/assets/seedream/ship-player-set.png",
+      "model": "doubao-seedream-5-5-261028",
+      "request_id": "021796217370020588022a43ae333bc02487ccce5f6a12859e4a5",
+      "trace_id": null,
+      "source_run": "thunderfall-godot-20261202-210424",
+      "local_capture_database": null
+    },
+    {
+      "brief_id": "boss-flagship",
+      "path": "game/assets/seedream/boss-flagship.png",
+      "model": "doubao-seedream-5-5-261028",
+      "request_id": "021796217370019c897e1d930e500589fc980a11d7a6eeb7f3b97",
+      "trace_id": null,
+      "source_run": "thunderfall-godot-20261202-210424",
+      "local_capture_database": null
+    }
+  ],
+  "http_attempts_at_source": [],
+  "local_capture_database": null,
+  "database_scope": "local_delivery",
+  "captures": []
+}

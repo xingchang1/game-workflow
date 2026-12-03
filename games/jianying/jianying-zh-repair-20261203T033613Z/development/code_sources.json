@@ -1,0 +1,34 @@
+{
+  "sources": [],
+  "reason": "本轮工程完全按设计文档独立实现：行为依据为 design/source_spec.md 与 design/gdd.md 中已核实的规则与数值，没有复制、移植或改写原项目源码，也没有引入外部代码、插件或第三方库。对原项目的引用仅限文档中记录的常量、时序与判定规则，均已在工程内用 GDScript 重新表达。Godot 4 引擎 API 按官方文档使用。",
+  "frameworks": [
+    {
+      "name": "Godot Engine 4",
+      "usage": "引擎与 GDScript 标准 API（Node2D、Control、Sprite2D、Image/ImageTexture、AudioStreamGenerator、JavaScriptBridge）",
+      "license": "MIT",
+      "reused": false,
+      "notice": "未复制引擎源码；仅作为运行时环境依赖。"
+    }
+  ],
+  "assets": [
+    {
+      "source": "Source Han Sans CN（随工程交付的字体，由调度在导出前放入）",
+      "license": "SIL Open Font License 1.1",
+      "files": [
+        "game/assets/fonts/SourceHanSansCN-Regular.otf"
+      ],
+      "usage": "覆盖标题、按钮、HUD、台词与全部 CanvasItem 自绘中文；运行时经 UiFont 加载并安装为 ThemeDB.fallback_font。本阶段工作副本无字体二进制，仅有 .godot 导入缓存。"
+    },
+    {
+      "source": "Seedream（本轮资产，见 assets/asset_manifest.json）",
+      "license": "火山方舟 Seedream 服务条款",
+      "files": [
+        "game/assets/seedream/bg-stage.png",
+        "game/assets/seedream/bg-ending.png",
+        "game/assets/seedream/hero-azhao.png",
+        "game/assets/seedream/foe-set.png"
+      ],
+      "usage": "工程按清单路径运行时加载；文件缺失时使用同尺寸程序绘制降级。本阶段开发目录未出现这 4 个 PNG 二进制，仅有 assets/seedream/index.json 回执。"
+    }
+  ]
+}

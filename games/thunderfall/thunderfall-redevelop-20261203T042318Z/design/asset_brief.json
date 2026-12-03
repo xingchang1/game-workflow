@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "id": "bg-stage-sky",
+      "purpose": "战斗纵向滚动背景，五关通过色调调制复用",
+      "trigger": "playing 状态全程，按关卡切换 modulate 颜色",
+      "priority": "P0",
+      "view": "俯视纵向卷轴，480x800 竖幅，可上下无缝平铺",
+      "composition": "下方海面与云层、中部峡谷与金属结构轮廓，元素稀疏，中央 60% 区域低对比",
+      "palette_material": "深青、暗蓝为主，少量冷白高光，低饱和以突出橙色敌弹",
+      "background": "完整无透明背景，无文字",
+      "safe_area": "顶部 90px 与底部 80px 留给 HUD，中央保持暗淡",
+      "prompt": "俯视角纵向卷轴射击游戏背景，竖幅 480x800，深青色海面与薄云，远处有金属浮空结构轮廓，低饱和冷色调，中央区域干净暗淡，上下可无缝平铺，无文字，无人物，无飞机"
+    },
+    {
+      "id": "ship-player-set",
+      "purpose": "三架可选战机精灵：鹰隼红白、棱镜蓝银、堡垒金色",
+      "trigger": "机库选择与战斗中玩家机",
+      "priority": "P0",
+      "view": "正俯视，机头朝上，每架 96x96",
+      "composition": "三架横排，彼此间距均等，轮廓分别为后掠翼、前掠翼、宽体重装",
+      "palette_material": "金属装甲、倒角、发动机蓝色尾焰，机身中央留亮点位置",
+      "background": "透明背景",
+      "safe_area": "每架四周留 8px 边距",
+      "prompt": "2D 俯视射击游戏玩家战机精灵三联图，机头朝上，左为红白后掠翼轻型战机，中为蓝银前掠翼突击机，右为金色宽体重装战机，金属倒角装甲，蓝色尾焰，透明背景，无文字"
+    },
+    {
+      "id": "boss-flagship",
+      "purpose": "首领舰通用精灵，五关通过色调调制复用",
+      "trigger": "stageTime 达到首领出现时间",
+      "priority": "P0",
+      "view": "正俯视，机头朝下，约 200x150",
+      "composition": "对称宽翼巨舰，中央核心发光，两侧炮口",
+      "palette_material": "暗灰装甲、红色发光核心、铆接金属",
+      "background": "透明背景",
+      "safe_area": "四周留 10px",
+      "prompt": "2D 俯视射击游戏首领战舰精灵，机头朝下，左右对称宽翼巨型飞船，中央红色发光能量核心，两侧多个炮口，暗灰金属装甲，透明背景，无文字"
+    },
+    {
+      "id": "fx-enemies-bullets-drops",
+      "purpose": "小怪、敌弹、激光、掉落物、爆炸与 HUD 图形",
+      "trigger": "战斗中全部实体",
+      "priority": "P1",
+      "view": "程序绘制多边形与圆形",
+      "composition": "敌弹为橙/粉圆点加白描边；掉落物为带字母 P/L/A/N 的圆框",
+      "palette_material": "按 data.js 色值：P #69b9ff、L #7af0b8、A #c795ff、N #ffd36b",
+      "background": "无",
+      "safe_area": "无",
+      "prompt": "程序绘制，无需生成"
+    }
+  ]
+}

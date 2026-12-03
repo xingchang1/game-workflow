@@ -1,0 +1,167 @@
+{
+  "run": "thunderfall-redevelop-20261203T042318Z",
+  "stage": "repair-01",
+  "status": "ready",
+  "stack": "Godot 4 + GDScript",
+  "engine": "Godot 4.x",
+  "renderer": "gl_compatibility",
+  "build": {
+    "mode": "godot",
+    "project": "game/project.godot",
+    "entry_scene": "res://scenes/main.tscn",
+    "export_preset": "Web",
+    "export_preset_path": "game/export_presets.cfg",
+    "web_variant": {
+      "thread_support": false,
+      "extensions_support": false
+    },
+    "expected_output": "static Web export of game/project.godot"
+  },
+  "entry": {
+    "scene": "game/scenes/main.tscn",
+    "root_script": "game/scripts/main.gd",
+    "logical_resolution": [480, 800],
+    "stretch_mode": "canvas_items",
+    "stretch_aspect": "keep"
+  },
+  "controls": {
+    "hangar": ["Left/Right or A/D select ship", "Enter standard sortie", "T acceptance sortie"],
+    "battle": ["Arrows/WASD move", "Shift slow", "auto fire", "Space bomb", "E overdrive", "P/Esc pause", "K debug kill in acceptance"],
+    "upgrade": ["1", "2", "3"],
+    "results": ["C continue", "R hangar", "T restart acceptance"]
+  },
+  "state_publishing": {
+    "attribute": "document.documentElement.dataset.gameState",
+    "precedence": ["hangar", "upgrade", "gameover", "victory", "paused", "bomb-used", "boss", "moved", "playing"],
+    "notes": [
+      "bomb-used lasts 1.0s after a successful bomb.",
+      "boss is active from stageTime 4.0 in acceptance mode; boss entry invulnerability is 2.0s, so it is alive well past the 4.9s check.",
+      "moved uses accumulated player travel in the current stage, threshold 8px.",
+      "The state is written every rendered frame (per design/gdd.md) and additionally right after keyboard handling."
+    ],
+    "diagnostics": {
+      "dataset.gameSprites": "JSON: player/boss/background texture path, crop region, visibility, position",
+      "dataset.gameBounds": "JSON: id -> [x,y,w,h] from Sprite2D.global_transform * Sprite2D.get_rect()"
+    }
+  },
+  "acceptance_mode": {
+    "trigger": "T from any state",
+    "stage_seconds": 12.0,
+    "boss_spawn_seconds": 4.0,
+    "boss_hp_multiplier": 0.05,
+    "boss_entry_invuln_seconds": 2.0,
+    "boss_phase_transition_seconds": 0.3,
+    "boss_hitbox_full_width": true,
+    "boss_pickup_window_seconds": 3.0,
+    "stage_clear_threshold": "max(12, boss_kill_time + 3)",
+    "debug_kill": "K sets hull to 0 and enters gameover"
+  },
+  "browser_plan_mapping": {
+    "load": "hangar; title 天穹远征 is a visible Label",
+    "input": "T starts acceptance mode; ArrowLeft 600ms gives moved; HUD stage-name Label shows exactly 晨曦海港",
+    "bomb": "Space consumes one bomb and sets bomb-used for 1.0s",
+    "win": "Right 5s + Space + Left 4s + Space + Right 3s reaches victory after stageTime >= 12",
+    "paused": "R returns to hangar; T sorties; P toggles paused and freezes stage_time",
+    "lose": "P resumes; K forces gameover",
+    "comparison_setup": "T + Right 600ms gives moved",
+    "comparison_choice_a": "ArrowUp 4s then Space gives bomb-used at ~4.9s; boss is alive but invulnerable during entry",
+    "comparison_choice_b": "ArrowUp 4s then ArrowLeft 300ms stays in boss at ~4.9s"
+  },
+  "assets": {
+    "source": "assets/asset_manifest.json / assets/seedream/index.json",
+    "expected_paths": [
+      "game/assets/seedream/bg-stage-sky.png",
+      "game/assets/seedream/ship-player-set.png",
+      "game/assets/seedream/boss-flagship.png"
+    ],
+    "font": "game/assets/fonts/SourceHanSansCN-Regular.otf",
+    "usage": {
+      "bg-stage-sky.png": "vertical looping Sprite2D tiles in game_world.gd, tinted per stage",
+      "ship-player-set.png": "alpha-bbox split into three AtlasTextures; hangar preview and live player ship",
+      "boss-flagship.png": "alpha-bbox AtlasTexture; boss sprite, tinted by stage/phase"
+    },
+    "current_run_status": "build/attempt-00/import.log shows all three PNGs and the OTF were imported successfully by Godot at the manifest paths. Missing files fall back to procedural rendering and never block the build; formal screenshots must use the injected real assets.",
+    "font_status": "Font path is wired into Theme and every draw_string path; the scheduler places the OTF and license before export."
+  },
+  "ui_text": "development/ui_text.json",
+  "repair": {
+    "input": ["qa/attempt-00/failure.json", "build/attempt-00/import.log"],
+    "cause": "GDScript := declarations whose root expression is Variant: Dictionary lookups, array-literal subscripts and untyped main members.",
+    "fixed_errors": [
+      "scripts/main.gd:336 desired",
+      "scripts/main.gd:709 to_p",
+      "scripts/main.gd:869 to_player",
+      "scripts/main.gd:901 base_hp",
+      "scripts/main.gd:945 to_p",
+      "scripts/main.gd:951 ang",
+      "scripts/main.gd:971 ang3",
+      "scripts/game_world.gd:259 scroll"
+    ],
+    "files_changed": [
+      "game/scripts/main.gd",
+      "game/scripts/game_world.gd",
+      "game/scripts/hud.gd",
+      "development/ui_text.json",
+      "README.md",
+      "STRUCTURE.md",
+      "development/repair.md",
+      "development/handoff.json"
+    ],
+    "report": "development/repair.md"
+  },
+  "validation": {
+    "performed": [
+      "Read qa/attempt-00/failure.json and build/attempt-00/import.log; mapped all 8 reported Parse Errors to exact lines.",
+      "Replaced every Variant-rooted := declaration with explicit Vector2/float types (including the two cascaded angle variables).",
+      "Re-scanned all game/scripts/*.gd for := declarations rooted in Dictionary lookups, untyped object members or array-literal subscripts; none remain.",
+      "Timeline walkthrough of every design/browser_plan.json case and both comparison choices, including the 4.0-4.9s boss window and the 12s victory threshold.",
+      "Verified state precedence implementation and the 1.0s bomb-used window.",
+      "Changed the battle HUD stage label to the exact stage title so the frozen ui_text value 晨曦海港 appears verbatim.",
+      "Checked all Chinese UI paths still use the single Font loaded from res://assets/fonts/SourceHanSansCN-Regular.otf.",
+      "Checked export preset name/platform and single-thread, no-extension Web variant.",
+      "Checked no res:// paths escape the project; no external runtime dependency."
+    ],
+    "not_performed_by_developer": [
+      "Godot project import, GDScript parse/run, Web export and Playwright run were not executed in this stage; the scheduler owns commands and real-device testing.",
+      "No screenshot evidence was captured in this stage; the previous attempt's import log is the only runtime-side evidence."
+    ]
+  },
+  "known_gaps": [
+    "Formal screenshots require the injected Seedream PNGs and Source Han Sans CN font; attempt-00 import log confirms the import paths work.",
+    "Normal 5-stage pacing (boss 88s, stage 120s) was implemented by the verified numbers but only statically walked through; playtest should confirm stages 2-5 upgrades and victory.",
+    "Audio depends on the browser audio context unlocking after the first key press; there is no audio-file dependency."
+  ],
+  "source_files_used": [
+    "request.txt",
+    "design/source_spec.md",
+    "design/gdd.md",
+    "design/implementation.json",
+    "design/asset_brief.json",
+    "design/browser_plan.json",
+    "design/art_direction.md",
+    "assets/asset_manifest.json",
+    "assets/seedream/index.json",
+    "qa/attempt-00/failure.json",
+    "build/attempt-00/import.log",
+    "development/ui_text.json",
+    ".claude/skills/godot-build/SKILL.md",
+    ".claude/agents/godot-developer.md"
+  ],
+  "deliverables": [
+    "game/project.godot",
+    "game/export_presets.cfg",
+    "game/scenes/main.tscn",
+    "game/scripts/main.gd",
+    "game/scripts/game_world.gd",
+    "game/scripts/hud.gd",
+    "game/scripts/hud_bars.gd",
+    "game/scripts/game_assets.gd",
+    "game/scripts/synth_audio.gd",
+    "README.md",
+    "STRUCTURE.md",
+    "development/handoff.json",
+    "development/code_sources.json",
+    "development/ui_text.json",
+    "development/repair.md"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "source_stack": "原生浏览器 JavaScript（ES2020，IIFE 挂 window，无打包器、无 ES module）+ Canvas 2D 渲染，DOM 页面以 hidden 属性切换，localStorage 单键 'borrowed-shadow-v1' 存档，Web Audio API 播放（audio.js），零构建、静态文件直接托管；版本证据仅能核到语言与 API 层面，快照中无 package.json、锁文件或引擎版本号。",
+  "source_evidence": [
+    "app.js",
+    "audio.js",
+    "camp.css",
+    "camp.js",
+    "career.js",
+    "encore-story.js",
+    "engine.js",
+    "frames.js",
+    "relay.js",
+    "render.js",
+    "story.js",
+    "style.css"
+  ],
+  "target_stack": "Godot 4 + GDScript",
+  "reason": "原栈是手写的 Canvas 2D 单平面皮影对决，渲染与模拟都耦合在一个 update() 里，且快照只含 12 个文本文件（190,965 字节，source_bytes 见 reference_input/source/index.json；snapshot_sha256 826f832410636c3a13d34dea9368f27802b1e990c63e59d5892ebc164430f575），20 个 .webp 立绘与 audio.devtools 仅以 inventory_only 登记、无二进制，像素与音频无法复用。原栈浏览器可运行性满分但可维护性差：招式时序、无敌帧、断线判定与绘制共用一处循环，重写比移植更省。选 Godot 4 + GDScript，Compatibility 渲染器、单线程 Web 导出（thread_support=false），1200x512 逻辑舞台固定缩放到 1280x720 视口，保持原 engine.js:5-13 的折次数据与 engine.js:14-17 的起手帧表；Node2D 变换、Timer/Tween 与显式场景状态机让模拟与表现读同一时钟，GDScript 单一语言、不引插件，导出静态目录即可托管，满足调度对可静态发布浏览器产物的要求。美术按 design/asset_brief.json 的 P0 图重制，其余程序绘制，音效运行时合成。已核实范围限于文本源码；原运行时的实际帧率、语音文件与存档兼容性未验证，按预定差异不复刻。",
+  "runtime_dependencies": "Godot 4.x 编辑器与官方 Web 导出模板；运行时无第三方库、无网络请求、无外部素材依赖。",
+  "implementation_order": "1) 场景状态机与 data-game-state 同步；2) 第 1 折教学局（走位、移灯、金印、蓄满上挑断线）；3) 敌人起手/命中/收势与架枪振刀；4) 第 2、3 折破甲与学招；5) 尾声两结局与重试；6) 音画基线与评分。",
+  "web_build": "Godot Web 导出，单线程，静态目录发布；入口 index.html 由导出模板生成，JavaScriptBridge 每帧把真实状态写入 document.documentElement.dataset.gameState。"
+}

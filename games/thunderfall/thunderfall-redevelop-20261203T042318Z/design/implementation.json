@@ -1,0 +1,6 @@
+{
+  "source_stack": "Vanilla JavaScript ES modules + Canvas 2D + WebAudio, built by build.mjs (Node), deployed via Vercel",
+  "source_evidence": ["package.json", "build.mjs", "index.html", "app.js", "engine.js", "data.js", "render.js", "audio.js", "DESIGN.md", "vercel.json"],
+  "target_stack": "Godot 4 + GDScript",
+  "reason": "调度固定本轮目标栈；Godot 4 Web 导出可静态发布，2D 节点与 AudioStreamGenerator 足以复现 Canvas 绘制与合成音效，JavaScriptBridge 用于发布 data-game-state 供自动验收。"
+}

@@ -1,0 +1,78 @@
+{
+  "problem": "剪影的 Godot Web 导出在标题、按钮、战斗 HUD、提示和台词显示十六进制缺字框。统一使用工程内 Source Han Sans CN，为 Control 主题和全部 CanvasItem 自绘文字接入有效中文字体。保留玩法、按键与画面验收条件。以 OCR 工单中的借影和心火为可复测文案，保证字幕和操作提示也清晰。",
+  "ui_text": {
+    "locale": "zh-CN",
+    "checks": {
+      "load": [
+        "借影"
+      ],
+      "input": [
+        "心火"
+      ]
+    }
+  },
+  "parent_run": "jianying-redevelop-20261203T025520Z",
+  "screenshots": [
+    "qa/before/load.png",
+    "qa/before/input.png"
+  ],
+  "details": [
+    "剪影的 Godot Web 导出在标题、按钮、战斗 HUD、提示和台词显示十六进制缺字框。统一使用工程内 Source Han Sans CN，为 Control 主题和全部 CanvasItem 自绘文字接入有效中文字体。保留玩法、按键与画面验收条件。以 OCR 工单中的借影和心火为可复测文案，保证字幕和操作提示也清晰。",
+    "原 Web 截图 load 未识别到 借影",
+    "原 Web 截图 input 未识别到 心火"
+  ],
+  "baseline_ui_text": {
+    "load": {
+      "source": "web_screenshot_ocr",
+      "status": "failed",
+      "expected": [
+        "借影"
+      ],
+      "missing": [
+        "借影"
+      ],
+      "recognized": [
+        {
+          "text": "EF",
+          "confidence": 0.694
+        },
+        {
+          "text": "围围围图",
+          "confidence": 0.618
+        },
+        {
+          "text": "國/图里A/D围·J國·K·L·田",
+          "confidence": 0.698
+        }
+      ]
+    },
+    "input": {
+      "source": "web_screenshot_ocr",
+      "status": "failed",
+      "expected": [
+        "心火"
+      ],
+      "missing": [
+        "心火"
+      ],
+      "recognized": [
+        {
+          "text": "图一国· ",
+          "confidence": 0.621
+        },
+        {
+          "text": "100",
+          "confidence": 0.999
+        },
+        {
+          "text": "J围0.3围·K·L",
+          "confidence": 0.838
+        },
+        {
+          "text": "+國雷·Q·E·Esc",
+          "confidence": 0.793
+        }
+      ]
+    }
+  }
+}

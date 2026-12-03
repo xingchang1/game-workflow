@@ -1,0 +1,36 @@
+{
+  "source": "claude-tap",
+  "status": "verified",
+  "redaction": "not_exported",
+  "calls": 124,
+  "call_counts": {
+    "messages": 120,
+    "token_count": 3,
+    "image": 1
+  },
+  "event_counts": {
+    "build": 2,
+    "image": 1,
+    "image_receipt": 3,
+    "messages": 120,
+    "playtest": 5,
+    "stage": 10,
+    "token_count": 3
+  },
+  "response_models": [
+    "deepseek-v4-1-flash-261017",
+    "doubao-seedream-5-5-261028"
+  ],
+  "verified_stages": [
+    "repair-01",
+    "repair-02-resume-01"
+  ],
+  "image_source_run": "jianying-redevelop-20261203T025520Z",
+  "design_source_run": "jianying-redevelop-20261203T025520Z",
+  "interactions": "trace/interactions.jsonl",
+  "local_database": "trace/claude-tap.sqlite3",
+  "build_report": "build/report.json",
+  "playtest_report": "qa/report.json",
+  "seedream": "trace/seedream.json",
+  "database_scope": "local_delivery"
+}

@@ -1,0 +1,94 @@
+{
+  "run_id": "jianying-zh-repair-20261203T033613Z",
+  "status": "mixed",
+  "reused": true,
+  "http_attempts_this_run": 1,
+  "asset_receipts": [
+    {
+      "brief_id": "bg-stage",
+      "path": "game/assets/seedream/bg-stage.png",
+      "model": "doubao-seedream-5-5-261028",
+      "request_id": "02179622034193246c89d7a9df4832d26639df9e3c5ba568e240a",
+      "trace_id": null,
+      "source_run": "jianying-godot-20261202-215419",
+      "local_capture_database": null
+    },
+    {
+      "brief_id": "bg-ending",
+      "path": "game/assets/seedream/bg-ending.png",
+      "model": "doubao-seedream-5-5-261028",
+      "request_id": "02179622034372155bd7859e9bdce9ab882fc6e5c4df2c5e1a564",
+      "trace_id": null,
+      "source_run": "jianying-godot-20261202-215419",
+      "local_capture_database": null
+    },
+    {
+      "brief_id": "hero-azhao",
+      "path": "game/assets/seedream/hero-azhao.png",
+      "model": "doubao-seedream-5-5-261028",
+      "request_id": "02179622034169514713b2deea0810671b986a10f293e39ef8cd7",
+      "trace_id": null,
+      "source_run": "jianying-godot-20261202-215419",
+      "local_capture_database": null
+    },
+    {
+      "brief_id": "foe-set",
+      "path": "game/assets/seedream/foe-set.png",
+      "model": "doubao-seedream-5-5-261028",
+      "request_id": "0217962698116877ff1d47f6d01f5c641c440c63128335fe6ba37",
+      "trace_id": "img_8e04dcc10ebc4296bbc4c20b49cb5ce0",
+      "source_run": "jianying-zh-repair-20261203T033613Z",
+      "local_capture_database": "trace/claude-tap.sqlite3"
+    }
+  ],
+  "http_attempts_at_source": [
+    {
+      "kind": "image",
+      "session": "beb4586f-a8d4-425e-a9af-674ecc8170d0",
+      "stage": "art-refresh",
+      "asset_id": "foe-set",
+      "attempt": 1,
+      "validation": "passed",
+      "error": null,
+      "path": "/api/v3/images/generations",
+      "time": "2026-12-03T03:50:12.321581+00:00",
+      "request_id": "img_8e04dcc10ebc4296bbc4c20b49cb5ce0",
+      "provider_request_id": "0217962698116877ff1d47f6d01f5c641c440c63128335fe6ba37",
+      "http": 200,
+      "duration_ms": 95610,
+      "model_requested": "ep-20261201171949-g8kmf",
+      "model_returned": "doubao-seedream-5-5-261028",
+      "transport_error": null,
+      "complete": 1
+    }
+  ],
+  "local_capture_database": "trace/claude-tap.sqlite3",
+  "database_scope": "local_delivery",
+  "captures": [
+    {
+      "run_id": "jianying-zh-repair-20261203T033613Z",
+      "local_capture_database": "trace/claude-tap.sqlite3",
+      "http_attempts": [
+        {
+          "kind": "image",
+          "session": "beb4586f-a8d4-425e-a9af-674ecc8170d0",
+          "stage": "art-refresh",
+          "asset_id": "foe-set",
+          "attempt": 1,
+          "validation": "passed",
+          "error": null,
+          "path": "/api/v3/images/generations",
+          "time": "2026-12-03T03:50:12.321581+00:00",
+          "request_id": "img_8e04dcc10ebc4296bbc4c20b49cb5ce0",
+          "provider_request_id": "0217962698116877ff1d47f6d01f5c641c440c63128335fe6ba37",
+          "http": 200,
+          "duration_ms": 95610,
+          "model_requested": "ep-20261201171949-g8kmf",
+          "model_returned": "doubao-seedream-5-5-261028",
+          "transport_error": null,
+          "complete": 1
+        }
+      ]
+    }
+  ]
+}

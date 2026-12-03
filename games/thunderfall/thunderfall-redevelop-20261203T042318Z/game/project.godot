@@ -1,0 +1,39 @@
+; Engine configuration file.
+; THUNDERFALL / 天穹远征 — Godot 4 rebuilt vertical shooter.
+; Input is polled directly from physical keys; only the main scene is registered here.
+
+config_version=5
+
+[application]
+
+config/name="天穹远征 THUNDERFALL"
+config/description="Vertical scrolling shooter rebuilt in Godot 4 (480x800)."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=480
+window/size/viewport_height=800
+window/size/window_width_override=480
+window/size/window_height_override=800
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/vsync/vsync_mode=1
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+environment/defaults/default_clear_color=Color(0.016, 0.035, 0.055, 1)
+environment/defaults/default_environment=""
+
+[audio]
+
+driver/enable_input=false
+
+[gui]
+
+theme/default_font_multichannel_signed_distance_field=false

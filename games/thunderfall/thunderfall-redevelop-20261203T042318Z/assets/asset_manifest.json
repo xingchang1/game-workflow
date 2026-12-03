@@ -1,0 +1,53 @@
+{
+  "assets": [
+    {
+      "source": "Seedream",
+      "generator": "seedream",
+      "license": "火山方舟 Seedream 服务条款",
+      "brief_id": "bg-stage-sky",
+      "purpose": "战斗纵向滚动背景，五关通过色调调制复用",
+      "path": "game/assets/seedream/bg-stage-sky.png",
+      "prompt": "战斗纵向滚动背景，五关通过色调调制复用\n俯视纵向卷轴，480x800 竖幅，可上下无缝平铺\n下方海面与云层、中部峡谷与金属结构轮廓，元素稀疏，中央 60% 区域低对比\n深青、暗蓝为主，少量冷白高光，低饱和以突出橙色敌弹\n完整无透明背景，无文字\n顶部 90px 与底部 80px 留给 HUD，中央保持暗淡\n俯视角纵向卷轴射击游戏背景，竖幅 480x800，深青色海面与薄云，远处有金属浮空结构轮廓，低饱和冷色调，中央区域干净暗淡，上下可无缝平铺，无文字，无人物，无飞机",
+      "model": "doubao-seedream-5-5-261028",
+      "request_id": "021796217370018512ed3a70d67442f5607912a998d473638dc29",
+      "sha256": "6f002231b428425a6a1be5daae32747519f99b8cbced34faff5876504ab0ac9c",
+      "width": 1280,
+      "height": 1280,
+      "started_at": "2026-12-02T13:16:10.142522+00:00",
+      "finished_at": "2026-12-02T13:16:29.055245+00:00"
+    },
+    {
+      "source": "Seedream",
+      "generator": "seedream",
+      "license": "火山方舟 Seedream 服务条款",
+      "brief_id": "ship-player-set",
+      "purpose": "三架可选战机精灵：鹰隼红白、棱镜蓝银、堡垒金色",
+      "path": "game/assets/seedream/ship-player-set.png",
+      "prompt": "三架可选战机精灵：鹰隼红白、棱镜蓝银、堡垒金色\n正俯视，机头朝上，每架 96x96\n三架横排，彼此间距均等，轮廓分别为后掠翼、前掠翼、宽体重装\n金属装甲、倒角、发动机蓝色尾焰，机身中央留亮点位置\n透明背景\n每架四周留 8px 边距\n2D 俯视射击游戏玩家战机精灵三联图，机头朝上，左为红白后掠翼轻型战机，中为蓝银前掠翼突击机，右为金色宽体重装战机，金属倒角装甲，蓝色尾焰，透明背景，无文字",
+      "model": "doubao-seedream-5-5-261028",
+      "request_id": "021796217370020588022a43ae333bc02487ccce5f6a12859e4a5",
+      "sha256": "de7cfa8316cd864ef3af1f6dfb9ca6105ea9abc10f1a9588adb9001ca3f60e05",
+      "width": 1280,
+      "height": 1280,
+      "started_at": "2026-12-02T13:16:10.144530+00:00",
+      "finished_at": "2026-12-02T13:16:25.574332+00:00"
+    },
+    {
+      "source": "Seedream",
+      "generator": "seedream",
+      "license": "火山方舟 Seedream 服务条款",
+      "brief_id": "boss-flagship",
+      "purpose": "首领舰通用精灵，五关通过色调调制复用",
+      "path": "game/assets/seedream/boss-flagship.png",
+      "prompt": "首领舰通用精灵，五关通过色调调制复用\n正俯视，机头朝下，约 200x150\n对称宽翼巨舰，中央核心发光，两侧炮口\n暗灰装甲、红色发光核心、铆接金属\n透明背景\n四周留 10px\n2D 俯视射击游戏首领战舰精灵，机头朝下，左右对称宽翼巨型飞船，中央红色发光能量核心，两侧多个炮口，暗灰金属装甲，透明背景，无文字",
+      "model": "doubao-seedream-5-5-261028",
+      "request_id": "021796217370019c897e1d930e500589fc980a11d7a6eeb7f3b97",
+      "sha256": "8556af6549223336ed893ba809a15a941526aeece2c5b3082569a1e5f8bd88de",
+      "width": 1280,
+      "height": 1280,
+      "started_at": "2026-12-02T13:16:10.143530+00:00",
+      "finished_at": "2026-12-02T13:16:27.159965+00:00"
+    }
+  ],
+  "reason": "P0 实图由 Seedream 生成，其余按 GDD 程序绘制"
+}

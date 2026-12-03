@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "default_agent_profile": "deepseek_direct",
+  "trace_profile": "default",
+  "profiles": {
+    "deepseek_direct": {
+      "type": "anthropic",
+      "url": "https://api.deepseek.com/anthropic",
+      "model": "deepseek-flash",
+      "key": "",
+      "key_env": "ANTHROPIC_AUTH_TOKEN"
+    },
+    "ark_text": {
+      "type": "anthropic",
+      "url": "https://ark.cn-beijing.volces.com/api/v3",
+      "anthropic_url": "https://ark.cn-beijing.volces.com/api/compatible",
+      "model": "deepseek-v4-1-flash-261017",
+      "key": "",
+      "key_env": "ARK_API_KEY"
+    },
+    "seedream": {
+      "type": "ark_images",
+      "url": "https://ark.cn-beijing.volces.com/api/v3/images/generations",
+      "model": "doubao-seedream-5-5-261028",
+      "endpoint_id": "ep-20261201171949-g8kmf",
+      "key": "",
+      "key_env": "ARK_API_KEY",
+      "size": "1280x1280"
+    },
+    "claude": {
+      "type": "anthropic",
+      "url": "https://eos-ca.aigc.exp.bcevod.com/v1/messages",
+      "anthropic_url": "https://eos-ca.aigc.exp.bcevod.com",
+      "model": "claude-opus-5-5",
+      "key": "",
+      "key_env": "OPUS_GATEWAY_API_KEY"
+    }
+  },
+  "agents": {
+    "game-planner": "default",
+    "asset-artist": "default",
+    "code-researcher": "default",
+    "godot-developer": "default",
+    "game-qa": "default"
+  },
+  "skills": {
+    "game-design": {
+      "profile": "inherit",
+      "opus_profile": "claude"
+    },
+    "asset-sourcing": {
+      "profile": "inherit",
+      "image_profile": "seedream"
+    },
+    "code-reference": {
+      "profile": "inherit"
+    },
+    "godot-build": {
+      "profile": "inherit"
+    },
+    "playtest-release": {
+      "profile": "inherit"
+    }
+  }
+}

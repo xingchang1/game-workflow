@@ -1,0 +1,50 @@
+{
+  "official_docs": "https://docs.godotengine.org/en/4.7/",
+  "license_note": "仅在读取固定版本文件与实际许可后引用。素材许可逐项核对。",
+  "examples": [
+    {
+      "topic": "场景开局、生成、计分与结算",
+      "repository": "https://github.com/godotengine/godot-demo-projects",
+      "revision": "6ad6167e0577fe3622c18546138f456b107ce93c",
+      "file": "2d/dodge_the_creeps/main.gd",
+      "source": "https://github.com/godotengine/godot-demo-projects/blob/6ad6167e0577fe3622c18546138f456b107ce93c/2d/dodge_the_creeps/main.gd",
+      "license": "MIT",
+      "license_url": "https://github.com/godotengine/godot-demo-projects/blob/6ad6167e0577fe3622c18546138f456b107ce93c/LICENSE.md",
+      "godot": "4.7",
+      "doc": "https://docs.godotengine.org/en/4.7/getting_started/first_2d_game/06.heads_up_display.html"
+    },
+    {
+      "topic": "HUD 更新和新的游戏回合",
+      "repository": "https://github.com/godotengine/godot-demo-projects",
+      "revision": "6ad6167e0577fe3622c18546138f456b107ce93c",
+      "file": "2d/dodge_the_creeps/hud.gd",
+      "source": "https://github.com/godotengine/godot-demo-projects/blob/6ad6167e0577fe3622c18546138f456b107ce93c/2d/dodge_the_creeps/hud.gd",
+      "license": "MIT",
+      "license_url": "https://github.com/godotengine/godot-demo-projects/blob/6ad6167e0577fe3622c18546138f456b107ce93c/LICENSE.md",
+      "godot": "4.7",
+      "doc": "https://docs.godotengine.org/en/4.7/getting_started/first_2d_game/06.heads_up_display.html"
+    },
+    {
+      "topic": "2D 物理隔离测试与输入映射",
+      "repository": "https://github.com/godotengine/godot-demo-projects",
+      "revision": "6ad6167e0577fe3622c18546138f456b107ce93c",
+      "file": "2d/physics_tests/project.godot",
+      "source": "https://github.com/godotengine/godot-demo-projects/blob/6ad6167e0577fe3622c18546138f456b107ce93c/2d/physics_tests/project.godot",
+      "license": "MIT",
+      "license_url": "https://github.com/godotengine/godot-demo-projects/blob/6ad6167e0577fe3622c18546138f456b107ce93c/LICENSE.md",
+      "godot": "4.7",
+      "doc": "https://docs.godotengine.org/en/4.7/tutorials/physics/physics_introduction.html"
+    },
+    {
+      "topic": "平台角色移动和跳跃",
+      "repository": "https://github.com/godotengine/godot-demo-projects",
+      "revision": "6ad6167e0577fe3622c18546138f456b107ce93c",
+      "file": "2d/platformer/player/player.gd",
+      "source": "https://github.com/godotengine/godot-demo-projects/blob/6ad6167e0577fe3622c18546138f456b107ce93c/2d/platformer/player/player.gd",
+      "license": "MIT",
+      "license_url": "https://github.com/godotengine/godot-demo-projects/blob/6ad6167e0577fe3622c18546138f456b107ce93c/LICENSE.md",
+      "godot": "4.7",
+      "doc": "https://docs.godotengine.org/en/4.7/tutorials/physics/using_character_body_2d.html"
+    }
+  ]
+}
